@@ -1,10 +1,44 @@
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 public class StreamApi_exp {
     public static void main(String[] args) {
+        // Create a list of integers to process.
         List<Integer> nums = Arrays.asList(4, 5, 7, 3, 2, 6);
 
-        nums.forEach(n -> System.out.println(n));
+        // Consumer<T> accepts one value, performs an action, and returns nothing.
+        // Here, the action is printing the received number.
+        Consumer<Integer> consumer = n -> System.out.println(n);
+
+        System.out.println("All numbers:");
+        // forEach sends every number in the list to the consumer.
+        nums.forEach(consumer);
+
+        // Start a stream from the list. A stream processes data without changing
+        // the original list.
+        List<Integer> processedNumbers = nums.stream()
+                // Keep only even numbers.
+                .filter(n -> n % 2 == 0)
+                // Transform each remaining number by multiplying it by 2.
+                .map(n -> n * 2)
+                // Sort the transformed numbers in ascending order.
+                .sorted()
+                // Finish the stream and store the result in a new list.
+                .collect(Collectors.toList());
+
+        System.out.println("Processed even numbers:");
+        // Print every processed number using the same consumer.
+        processedNumbers.forEach(consumer);
+
+        System.out.println("Odd numbers:");
+        nums.stream()
+                // Keep only odd numbers.
+                .filter(n -> n % 2 != 0)
+                // forEach is a terminal operation: it performs the consumer action
+                // for every number that passed the filter.
+                .forEach(consumer);
     }
 }
+
